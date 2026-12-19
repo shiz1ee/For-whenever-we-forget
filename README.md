@@ -8,6 +8,17 @@ shared music taste and a concerning number of coincidences.
 I wanted to make a little place to keep some of those
 memories, just in case we ever forget.
 
+## Preview
+
+![Exploring the desk](assets/preview.png)
+
+<details>
+<summary>See the completed desk (spoilers!)</summary>
+
+![Completed desk](assets/completed.png)
+
+</details>
+
 ## Explore
 
 - Move the flashlight using your mouse, touchscreen or arrow keys.
