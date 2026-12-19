@@ -21,6 +21,7 @@ function discover(item) {
     if (discovered.has(id)) return;
 
     discovered.add(id);
+    tone(notes[id], 1.2, 0.08, 0.2);
 
     const total = discovered.size;
     const swatch = document.querySelector(
@@ -161,6 +162,11 @@ function openMemory(id) {
     }
 
     drawer.showModal();
+    drawerSound();
+
+    if (id === "cat") {
+        catSound();
+    }
     drawer.scrollTop = 0;
 }
 
@@ -317,6 +323,7 @@ function finishStory() {
     if (finished) return;
 
     finished = true;
+    playEnding();
     keyboardLight = false;
 
     desk.classList.add("finished");
@@ -334,3 +341,81 @@ function finishStory() {
         subtitle.classList.remove("fade-out");
     }, 3300);
 }
+
+const soundButton = document.querySelector("#sound");
+
+let audio;
+let muted = false;
+
+function enableAudio() {
+    audio ??= new AudioContext();
+
+    if (audio.state === "suspended") {
+        audio.resume();
+    }
+}
+
+document.addEventListener("pointerdown", enableAudio);
+document.addEventListener("ketdown", enableAudio);
+
+soundButton.addEventListener("click", () => {
+    muted = !muted;
+    soundButton.textContent = muted ? "sound off" : "sound on";
+});
+
+function tone(hz, duration, volume, delay = 0, end = hz) {
+    if (!audio || muted) return;
+
+    const wave = audio.createOscillator();
+    const gain = audio.createGain();
+
+    const time = audio.currentTime + delay;
+
+    wave.type = "sine";
+    wave.frequency.setValueAtTime(hz, time);
+    wave.frequency.exponentialRampToValueAtTime(
+        end, time + duration
+    );
+
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(volume, time + 0.015);
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001, time + duration
+    );
+
+    wave.connect(gain);
+    gain.connect(audio.destination);
+
+    wave.start(time);
+    wave.stop(time + duration);
+}
+
+const notes = {
+    photo: 523.25,
+    magazine: 587.33,
+    cassette: 659.25,
+    cat: 783.99,
+    envelope: 880
+};
+
+function playEnding() {
+    Object.values(notes).forEach((note, index) => {
+        tone(note, 1.8, 0.07, index * 0.32);
+    });
+
+    tone(1046.5, 2.5, 0.06, 1.8);
+}
+
+function drawerSound() {
+    tone(140, 0.25, 0.055, 0, 80);
+    tone(95, 0.15, 0.04, 0.18, 55);
+}
+
+function catSound() {
+    tone(650, 0.15, 0.04, 0, 950);
+    tone(950, 0.35, 0.04, 0.14, 520);
+}
+
+drawer.addEventListener("close", () => {
+    tone(110, 0.18, 0.05, 0, 55);
+});
