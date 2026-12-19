@@ -98,38 +98,213 @@ header p {
 }
 
 .photo {
-    top: 35%;
-    left: 10%;
-    rotate: -12deg;
+    top: 31%;
+    left: 9%;
+    width: 17%;
+    padding: 0.9cqw 0.9cqw 1.5cqw;
+    background: #faf6ed;
+    rotate: -10deg;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 42%;
+    filter: saturate(0.85) contrast(0.95);
+}
+
+.photo span {
+    display: block;
+    margin-top: 0.6cqw;
+    font-size: 1.8cqw;
+}
+
+.photo::before {
+    content: "";
+    position: absolute;
+    top: -1cqw;
+    left: 30%;
+    width: 40%;
+    height: 2.2cqw;
+    background: #e9b9b78c;
+    rotate: -5deg;
+    z-index: 1;
 }
 
 .magazine {
-    top: 32%;
-    left: 42%;
-    rotate: 7deg;
+    top: 24%;
+    left: 39%;
+    width: 21%;
+    aspect-ratio: 3 / 4;
+    padding: 1.5cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--burgundy);
+    color: var(--cream);
+    text-align: left;
+    rotate: 6deg;
+    
+    box-shadow: 
+        -1px 2px #d5caba,
+        -2px 4px #eee5d7,
+        -3px 8px 12px #24120880;
 }
 
-.cassette {
-    top: 70%;
-    left: 25%;
-    rotate: -6deg;
+.issue,
+.mag-footer {
+    font-family: Arial, sans-serif;
+    font-size: 0.75cqw;
+    letter-spacing: 0.12cqw;
 }
 
-.cat {
-    top: 38%;
-    left: 75%;
-    rotate: 12deg;
+.mag-title {
+    margin-top: 1.5cqw;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 5.8cqw;
+    line-height: 0.85;
+    letter-spacing: -0.25cqw;
 }
 
-.envelope {
-    top: 68%;
-    left: 65%;
+.mag-feature {
+    margin-top: 2cqw;
+    align-items: center;
+    font-family: var(--handwriting);
+    font-size: 2.5cqw;
+    color: #efbdc4;
     rotate: -8deg;
 }
 
+.mag-footer {
+    margin-top: auto;
+    padding-top: 0.7cqw;
+    width: 100%;
+    border-top: 1px solid #f4ede180;
+}
+
+.cassette {
+    top: 72%;
+    left: 24%;
+    width: 18%;
+    aspect-ratio: 1.55;
+    padding: 1cqw;
+    background: #292726;
+    border: 0.25cqw solid #171615;
+    border-radius: 0.7cqw;
+    rotate: -7deg;
+}
+
+.tape-label {
+    display: block;
+    background: #e8d9bf;
+    border-bottom: 0.7cqw solid var(--burgundy);
+    font-size: 1.7cqw;
+    line-height: 1.2;
+}
+
+.tape-window {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 75%;
+    margin: 0.7cqw auto;
+    padding: 0.4cqw;
+    background: #151412;
+    border-radius: 2cqw;
+}
+
+.reel {
+    width: 2.5cqw;
+    aspect-ratio: 1;
+    border: 0.5cqw dashed #e7dfcf;
+    border-radius: 50%;
+    background: #494542;
+}
+
+.tape-side {
+    position: absolute;
+    bottom: 5%;
+    left: 6%;
+
+    color: var(--cream);
+    font: bold 1cqw Arial, sans-serif;
+}
+
+.cassette:hover .reel {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.cat {
+    top: 34%;
+    left: 74%;
+    padding: 1.5cqw;
+    background: var(--cream);
+    border-radius: 50%;
+    font-size: 2.4cqw;
+    rotate: 10deg;
+}
+
+.envelope {
+    top: 69%;
+    left: 65%;
+    width: 21%;
+    aspect-ratio: 1.6;
+    padding: 0;
+    background: #ead9be;
+    rotate: -7deg;
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #f8e9d0;
+    clip-path: polygon(0 0, 100% 0, 50% 62%);
+}
+
+.seal {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 3.5cqw;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    background: var(--burgundy);
+    color: #e7c9ad;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2cqw;
+    font-style: italic;
+
+    box-shadow: 
+        inset 0 0 0 0.25cqw #521e2b,
+        1px 2px 3px #39170950;
+}
+
+.address {
+    position: absolute;
+    bottom: 8%;
+    right: 10%;
+    font-size: 1.8cqw;
+}
+
 #secret {
-    top: 55%;
-    left: 40%;
+    top: 76%;
+    left: 45%;
+    padding: 1cqw;
     background: var(--pink);
     rotate: -4deg;
+    font-size: 1.6cqw;
 }
