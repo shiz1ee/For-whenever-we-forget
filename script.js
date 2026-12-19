@@ -80,15 +80,20 @@ const memories = {
     },
 
     secret: {
-        title: "One last thing.",
-        images: [],
-        text: `Remember when I asked you what your favourite color was?(like 5hrs ago lol)
-        You said blue. Sometimes pink. Green too.
-        And purple, oh and black obv.
-        
-        bery helpful, Anushka. Tanks
-        
-        Anyways i just added them all, You know I'm decisive!`
+    title: "One last thing.",
+    images: [],
+    text: `Remember when I asked you what your favourite color was?
+    (like 5hrs ago lol)
+
+    You said blue. Sometimes pink. Green too.
+    And purple, oh and black obv.
+
+    bery helpful, Anushka. Tanks.
+
+    Anyways, I couldn't decide which one to use
+    so I just used all five.
+
+    You know how decisive I am :D`
     }
 };
 
@@ -115,6 +120,22 @@ function openMemory(id) {
 
     drawerContent.append(gallery, caption);
 
+    if (id === "secret") {
+        const colors = document.createElement("div");
+
+        colors.className = "final-colors";
+
+        swatches.forEach(swatch => {
+            const dot = document.createElement("span");
+
+            dot.style.background = getComputedStyle(swatch).getPropertyValue("--paint");
+
+            colors.appendChild(dot);
+        });
+
+        drawerContent.prepend(colors);
+    }
+
     drawer.showModal();
     drawer.scrollTop = 0;
 }
@@ -137,6 +158,10 @@ swatches.forEach(swatch => {
 
 secret.addEventListener("click", () => {
     openMemory("secret");
+
+    drawer.addEventListener("close", finishStory, {
+        once: true
+    });
 });
 
 closeDrawer.addEventListener("click", () => {
@@ -172,12 +197,12 @@ function moveLight(x, y) {
 }
 
 function followPointer(event) {
-    if (drawer.open) return;
+    if (drawer.open || intro.open) return;
 
     const bounds = desk.getBoundingClientRect();
 
     const x = (event.clientX - bounds.left) / bounds.width * 100;
-    const y = (event.cliendY - bounds.top) / bounds.height * 100;
+    const y = (event.clientY - bounds.top) / bounds.height * 100;
 
     moveLight(x, y);
 }
@@ -195,7 +220,7 @@ const directions = {
 let keyboardLight = false;
 
 document.addEventListener("keydown", event => {
-    if (drawer.open) return;
+    if (drawer.open || intro.open) return;
 
     const direction = directions[event.key];
 
@@ -229,3 +254,41 @@ window.addEventListener("resize", () => {
 
 moveLight(lightX, lightY);
 
+const intro = document.querySelector("#intro");
+const start = document.querySelector("#start");
+
+intro.showModal();
+
+start.addEventListener("click", () => {
+    intro.close();
+});
+
+intro.addEventListener("close", () => {
+    moveLight(50, 50);
+})
+
+const subtitle = document.querySelector("header p");
+
+let finished = false;
+
+function finishStory() {
+    if (finished) return;
+
+    finished = true;
+    keyboardLight = false;
+
+    desk.classList.add("finished");
+
+    progress.textContent = "To be continued...";
+
+    setTimeout(() => {
+        subtitle.classList.add("fade-out");
+    }, 1000);
+
+    setTimeout(() => {
+        subtitle.textContent =
+            "We still have a lot of stupid things left to do together.";
+
+        subtitle.classList.remove("fade-out");
+    }, 1800);
+}

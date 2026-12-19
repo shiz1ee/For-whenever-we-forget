@@ -582,3 +582,192 @@ header p {
         rotate: -4deg;
     }
 }
+
+#intro {
+    margin: auto;
+    width: min(460px, 88vw);
+    max-height: 90svh;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    rotate: -2deg;
+    box-shadow: 0 15px 45px #10080590;
+}
+
+#intro::backdrop {
+    background: #130d09bd;
+    backdrop-filter: blur(7px);
+}
+
+.intro-paper {
+    padding: clamp(24px, 5vw, 42px);
+    background: var(--cream);
+    font-family: var(--handwriting);
+    font-size: clamp(20px, 2vw, 25px);
+    line-height: 1.25;
+    box-shadow: inset 0 0 35px #94642c18;
+}
+
+.intro-date {
+    display: block;
+    text-align: right;
+    font-size: 17px;
+    opacity: 0.7;
+}
+
+.intro-paper h2 {
+    margin: 12px 0 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-style: italic;
+    color: var(--burgundy);
+}
+
+.intro paper p {
+    margin-bottom: 15px;
+}
+
+.signature {
+    text-align: right;
+    font-size: 29px;
+}
+
+.postscript {
+    font-size: 19px;
+    color: var(--burgundy);
+}
+
+#start {
+    display: block;
+    margin: 25px auto 0;
+    padding: 4px 12px;
+    background: transparent;
+    color: var(--burgundy);
+    font-family: var(--handwriting);
+    font-size: 25px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--burgundy);
+    transition: rotate 0.2s, translate 0.2s;
+}
+
+#start:hover {
+    rotate: -3deg;
+    translate: 0 -3px;
+}
+
+#intro[open] {
+    animation: unfold 0.7s ease-out;
+}
+
+@keyframes unfold {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.93);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.final-colors {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0 28px;
+}
+
+.final-colors span {
+    width: 32;
+    aspect-ratio: 1;
+    border-radius: 47% 53% 45% 55%;
+    box-shadow: inset 0 0 6px #0001;
+
+    animation: paint-in 0.5s ease-out backwards;
+}
+
+.final-colors span:nth-child(2) {
+    animation-delay: 0.12;
+}
+
+.final-colors span:nth-child(3) {
+    animation-delay: 0.24;
+}
+
+.final-colors span:nth-child(4) {
+    animation-delay: 0.36;
+}
+
+.final-colors span:nth-child(5) {
+    animation-delay: 0.48;
+}
+
+@keyframes pain-in {
+    from {
+        opacity: 0;
+        scale: 0;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+#flashlight {
+    transition: opacity 2.5s ease;
+}
+
+.desk.finished #flashlight {
+    opacity: 0;
+}
+
+header p {
+    transition: opacity 0.8s ease;
+}
+
+header p.fade-out{
+    opacity: 0;
+}
+
+.desk.finished .illuminated {
+    filter: none;
+}
+
+.desk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        125deg,
+        #ffdf922b,
+        #ffc4770d,
+        transparent
+    );
+
+    pointer-events: none;
+    opacity: 0;
+    z-index: 9;
+
+    transition: opacity 3s ease;
+}
+
+.desk.finished::after {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #intro[open],
+    final-colors span,
+    #secret:not([hidden]) {
+        animation: none;
+    }
+
+    #flashlight,
+    .desk::after,
+    header p {
+        transition: none;
+    }
+}
