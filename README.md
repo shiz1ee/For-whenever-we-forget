@@ -13,7 +13,7 @@ memories, just in case we ever forget.
 ![Exploring the desk](assets/preview.png)
 
 <details>
-<summary>See the completed desk (spoilers!)</summary>
+<summary>See the desk</summary>
 
 ![Completed desk](assets/completed.png)
 
