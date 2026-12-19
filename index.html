@@ -19,9 +19,19 @@
         </header>
 
         <div class="counter">
+            <p>things we've collected.</p>
+
+            <div class="palette">
+                <button data-memory="photo" disabled></button>
+                <button data-memory="magazine" disabled></button>
+                <button data-memory="cassette" disabled></button>
+                <button data-memory="cat" disabled></button>
+                <button data-memory="envelope" disabled></button>
+            </div>
+
             <span id="count">0</span> / 5
-            <br>
-            memories found
+
+            <p id="progress">go on, snoop around.</p>
         </div>
 
         <button class="item photo" data-id="photo">
@@ -68,6 +78,7 @@
             one last thing...
         </button>
 
+        <div id="flashlight" aria-hidden="true"></div>
     </main>
 
     <dialog id="drawer">

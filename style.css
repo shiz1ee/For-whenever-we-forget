@@ -6,6 +6,11 @@
     --burgundy: #722f40;
     --ink:      #382b28;
     --olive:    #93947a;
+    --blue: #91acc5;
+    --rose: #d49aa8;
+    --black: #292729;
+    --green: #a3b59a;
+    --purple: #b5a2cc;
     --handwriting: 'Caveat', cursive;
 }
 
@@ -40,6 +45,7 @@ button {
     background-image: linear-gradient(125deg, #ffdb9726, #24100938), url(assets/wood.jpg);
     background-size: cover;
     box-shadow: inset 0 0 90px #27120866, 0 12px 40px #0006;
+    touch-action: pinch-zoom;
 }
 
 header {
@@ -63,21 +69,42 @@ header p {
 
 .counter {
     position: absolute;
-    top: 6%;
-    right: 6%;
-    padding: 1.4cqw 2cqw;
+    top: 5%;
+    right: 5%;
+    z-index: 11;
 
-    background: #f2dca9;
+    width: 22%;
+    padding: 1.5cqw 1cqw;
+
+    background: #f2e3bd;
     font-family: var(--handwriting);
-    font-size: 2cqw;
+    font-size: 1.8cqw;
     text-align: center;
-    transform: rotate(5deg);
+
+    rotate: 4deg;
     box-shadow: 2px 5px 10px #26130650;
+}
+
+.counter::before {
+    content: "";
+    position: absolute;
+    width: 38%;
+    height: 1.7cqw;
+    top: -0.8cqw;
+    left: 31%;
+
+    background: #e7d8b498;
+    rotate: -7deg;
 }
 
 #count {
     color: var(--burgundy);
     font-weight: 600;
+}
+
+#progress {
+    margin-top: 0.3cqw;
+    font-size: 1.5cqw;
 }
 
 .item,
@@ -128,7 +155,7 @@ header p {
     left: 30%;
     width: 40%;
     height: 2.2cqw;
-    background: #e9b9b78c;
+    background: #91acc5a8;
     rotate: -5deg;
     z-index: 1;
 }
@@ -174,7 +201,7 @@ header p {
     align-items: center;
     font-family: var(--handwriting);
     font-size: 2.5cqw;
-    color: #efbdc4;
+    color: var(--rose);
     rotate: -8deg;
 }
 
@@ -191,7 +218,7 @@ header p {
     width: 18%;
     aspect-ratio: 1.55;
     padding: 1cqw;
-    background: #292726;
+    background: var(--black);
     border: 0.25cqw solid #171615;
     border-radius: 0.7cqw;
     rotate: -7deg;
@@ -247,7 +274,7 @@ header p {
     top: 34%;
     left: 74%;
     padding: 1.5cqw;
-    background: var(--cream);
+    background: var(--green);
     border-radius: 50%;
     font-size: 2.4cqw;
     rotate: 10deg;
@@ -259,14 +286,14 @@ header p {
     width: 21%;
     aspect-ratio: 1.6;
     padding: 0;
-    background: #ead9be;
+    background: #c9b8dc;
     rotate: -7deg;
 }
 
 .flap {
     position: absolute;
     inset: 0;
-    background: #f8e9d0;
+    background: #e2d6ed;
     clip-path: polygon(0 0, 100% 0, 50% 62%);
 }
 
@@ -406,6 +433,7 @@ header p {
 
 #drawer-content p {
     margin-top: 18px;
+    white-space: pre-line;
 }
 
 .gallery {
@@ -436,4 +464,121 @@ header p {
 .item:focus-visible {
     outline: 3px dashed var(--cream);
     outline-offset: 6px;
+}
+
+.palette {
+    display: flex;
+    justify-content: center;
+    gap: 0.9cqw;
+    margin: 1cqw 0;
+}
+
+.palette button {
+    position: relative;
+    width: 2.7cqw;
+    aspect-ratio: 1;
+    background: transparent;
+    border: 1.5px solid #614b38;
+    border-radius: 47% 53% 44% 56%;
+    overflow: hidden;
+    transition: scale 0.2s;
+}
+
+.palette button:disabled {
+    cursor: default;
+}
+
+.palette button:not(:disabled):hover {
+    scale: 1.18;
+}
+
+[data-memory="photo"] {
+    --paint: var(--blue);
+}
+
+[data-memory="magazine"] {
+    --paint: var(--rose);
+}
+
+[data-memory="cassette"] {
+    --paint: var(--black);
+}
+
+[data-memory="cat"] {
+    --paint: var(--green);
+}
+
+[data-memory="envelope"] {
+    --paint: var(--purple);
+}
+
+.palette button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--paint);
+    border-radius: inherit;
+    transform: scale(0);
+    transform-origin: 35% 60%;
+    transition: transform 0.55s ease-out;
+}
+
+.palette button.found::before {
+    transform: scale(1.2);
+}
+
+.palette button:nth-child(even) {
+    rotate: 15deg;
+}
+
+.palette button:nth-child(odd) {
+    rotate: -12deg;
+}
+
+#flashlight {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+
+    --x: 50%;
+    --y: 50%;
+
+    background: radial-gradient(
+        circle at var(--x) var(--y),
+        rgba(255, 224, 164, 0.12) 0%,
+        rgba(255, 217, 150, 0.04) 9cqw,
+        rgba(26, 17, 12, 0.25) 15cqw,
+        rgba(19, 12, 10, 0.62) 23cqw,
+        rgba(12, 8, 7, 0.84) 35cqw
+    );
+}
+
+.item {
+    transition: 
+        translate 0.2s,
+        box-shadow 0.2s,
+        filter 0.3s;
+}
+
+.illuminated {
+    filter: brightness(1.12);
+}
+
+#secret:not([hidden]) {
+    animation: reveal-note 0.7s ease-out;
+}
+
+@keyframes reveal-note {
+    from {
+        opacity: 0;
+        translate: 0 8cqw;
+        rotate: 12deg;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        rotate: -4deg;
+    }
 }

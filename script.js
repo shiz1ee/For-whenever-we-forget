@@ -3,6 +3,17 @@ const count = document.querySelector("#count");
 const secret = document.querySelector("#secret");
 
 const discovered = new Set();
+const swatches = document.querySelectorAll(".palette button");
+const progress = document.querySelector("#progress");
+
+const messages = [
+    "go on, snoop around.",
+    "bell, das one.",
+    "getting somewhere.",
+    "professional detective.",
+    "one more, slay queen.",
+    "wait, there's something else."
+]
 
 function discover(item) {
     const id = item.dataset.id;
@@ -10,16 +21,24 @@ function discover(item) {
     if (discovered.has(id)) return;
 
     discovered.add(id);
-    count.textContent = discovered.size;
 
-    if (discovered.size === items.length) {
+    const total = discovered.size;
+    const swatch = document.querySelector(
+        `[data-memory="${id}"]`
+    );
+
+    swatch.disabled = false;
+    swatch.classList.add("found");
+    swatch.title = memories[id].title;
+    swatch.setAttribute("aria-label", memories[id].title);
+
+    count.textContent = total;
+    progress.textContent = messages[total];
+
+    if (total === items.length) {
         secret.hidden = false;
     }
 }
-
-items.forEach(item => {
-    item.addEventListener("click", () => discover(item));
-});
 
 const drawer = document.querySelector("#drawer");
 const drawerTitle = document.querySelector("#drawer-title");
@@ -61,9 +80,15 @@ const memories = {
     },
 
     secret: {
-        title: "To be continued.",
+        title: "One last thing.",
         images: [],
-        text: "We still have a lot of stupid things left to do together."
+        text: `Remember when I asked you what your favourite color was?(like 5hrs ago lol)
+        You said blue. Sometimes pink. Green too.
+        And purple, oh and black obv.
+        
+        bery helpful, Anushka. Tanks
+        
+        Anyways i just added them all, You know I'm decisive!`
     }
 };
 
@@ -97,6 +122,16 @@ function openMemory(id) {
 items.forEach(item => {
     item.addEventListener("click", () => {
         openMemory(item.dataset.id);
+
+        drawer.addEventListener("close", () => {
+            discover(item);
+        }, {once: true });
+    });
+});
+
+swatches.forEach(swatch => {
+    swatch.addEventListener("click", () => {
+        openMemory(swatch.dataset.memory);
     });
 });
 
@@ -108,33 +143,89 @@ closeDrawer.addEventListener("click", () => {
     drawer.close();
 });
 
+const desk = document.querySelector(".desk");
+const flashlight = document.querySelector("#flashlight");
+
+let lightX = 50;
+let lightY = 50;
+let illuminated = null;
+
+function moveLight(x, y) {
+    lightX = Math.max(0, Math.min(100, x));
+    lightY = Math.max(0, Math.min(100, y));
+
+    flashlight.style.setProperty("--x", lightX + "%");
+    flashlight.style.setProperty("--y", lightY + "%");
+
+    const bounds = desk.getBoundingClientRect();
+
+    const px = bounds.left + bounds.width * lightX / 100;
+    const py = bounds.top + bounds.height * lightY / 100;
+
+    const target = document.elementFromPoint(px, py);
+
+    illuminated?.classList.remove("illuminated");
+
+    illuminated = target?.closest(".item, #secret") ?? null;
+
+    illuminated?.classList.add("illuminated");
+}
+
+function followPointer(event) {
+    if (drawer.open) return;
+
+    const bounds = desk.getBoundingClientRect();
+
+    const x = (event.clientX - bounds.left) / bounds.width * 100;
+    const y = (event.cliendY - bounds.top) / bounds.height * 100;
+
+    moveLight(x, y);
+}
+
+desk.addEventListener("pointermove", followPointer);
+desk.addEventListener("pointerdown", followPointer);
+
+const directions = {
+    ArrowUp: [0, -3],
+    ArrowDown: [0, 3],
+    ArrowLeft: [-2, 0],
+    ArrowRight: [2, 0]
+};
+
+let keyboardLight = false;
+
 document.addEventListener("keydown", event => {
     if (drawer.open) return;
 
-    const directions = {
-        ArrowRight: 1,
-        ArrowDown: 1,
-        ArrowLeft: -1,
-        ArrowUp: -1
-    };
-
     const direction = directions[event.key];
 
-    if (!direction) return;
+    if (direction) {
+        event.preventDefault();
+        keyboardLight = true;
 
-    event.preventDefault();
-
-    const objects = [...items];
-
-    if (!secret.hidden) {
-        objects.push(secret);
+        moveLight(
+            lightX + direction[0],
+            lightY + direction[1]
+        );
     }
 
-    const current = objects.indexOf(document.activeElement);
+    if (event.key === "Enter" && keyboardLight) {
+        event.preventDefault();
+        illuminated?.click();
+    }
 
-    const next = current === -1
-        ? 0
-        : (current + direction + objects.length) % objects.length;
-    
-    objects[next].focus();
+    if (event.key === "Tab") {
+        keyboardLight = false;
+    }
 });
+
+desk.addEventListener("pointerdown", () => {
+    keyboardLight = false;
+});
+
+window.addEventListener("resize", () => {
+    moveLight(lightX, lightY);
+});
+
+moveLight(lightX, lightY);
+
