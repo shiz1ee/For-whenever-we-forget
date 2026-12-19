@@ -1,6 +1,6 @@
 const items = document.querySelectorAll(".item");
-const count = document.querySelectorAll("#count");
-const secret = document.querySelectorAll("#secret");
+const count = document.querySelector("#count");
+const secret = document.querySelector("#secret");
 
 const discovered = new Set();
 
@@ -28,23 +28,23 @@ const closeDrawer = document.querySelector("#close-drawer");
 
 const memories = {
     photo: {
-        titles: "Our priorities.",
-        images: ["memory.jpg", "story.jpg"],
+        title: "Our priorities.",
+        images: ["memory.jpeg", "story.jpg"],
         text: "Somehow I have more pictures of our food than pictures of us together!!!"
     },
 
     magazine: {
         title: "How we see each other.",
         images: [
-            "How-i-see-you.jpg",
-            "How-you-see-me.jpg"
+            "how-i-see-you.jpg",
+            "how-you-see-me.jpg"
         ],
         text: "Two bery different prespectives from two oddly similar people."
     },
 
-    cassatte: {
+    cassette: {
         title: "97% compatible",
-        images: ["spotify.jpg"],
+        images: ["spotify.jpeg"],
         text: "I'm still trying to figure out what went wrong with the remaining 3%."
     },
 
@@ -105,7 +105,7 @@ secret.addEventListener("click", () => {
 });
 
 closeDrawer.addEventListener("click", () => {
-    drawer.closest();
+    drawer.close();
 });
 
 document.addEventListener("keydown", event => {
@@ -115,7 +115,7 @@ document.addEventListener("keydown", event => {
         ArrowRight: 1,
         ArrowDown: 1,
         ArrowLeft: -1,
-        Arrowup: -1
+        ArrowUp: -1
     };
 
     const direction = directions[event.key];
