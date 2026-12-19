@@ -49,7 +49,10 @@ const memories = {
     photo: {
         title: "Our priorities.",
         images: ["memory.jpeg", "story.jpg"],
-        text: "Somehow I have more pictures of our food than pictures of us together!!!"
+        text: `The fact that I went through my gallery looking for pictures of us together and found more
+        pictures of the food we ate says a lot about our priorities lol.
+
+        Also, when are we going out again?`
     },
 
     magazine: {
@@ -58,7 +61,8 @@ const memories = {
             "how-i-see-you.jpg",
             "how-you-see-me.jpg"
         ],
-        text: "Two bery different prespectives from two oddly similar people."
+        text: `Two bery different prespectives from two oddly similar people.
+        Also, we both picked tulips. Case in point.`
     },
 
     cassette: {
@@ -70,13 +74,33 @@ const memories = {
     cat: {
         title: "One shared braincell.",
         images: [],
-        text: "The number of times we've independently have soo many similarities needs to be studied. "
+        text: `At this point, the number of times we've accidentally twinned needs to be scientifically studied.
+
+        Same thoughts, same mistakes, same interests.
+
+        We literally twinned again last night too.
+        (I'm sure you know what I'm talking about.)`
     },
 
     envelope: {
         title: "Deer best fries",
         images: [],
-        text: "hmmmm imma think abt what to write a bit later. "
+        text: `I don't think I say this often enough, but I'm genuinely glad that we're friends.
+
+        I love how we can go from having an actual serious conversation to saying the most bullshit things imaginable or js you calling me gae.
+
+        Thank you for being there for me, for helping me out and for being someone I can be myself around.
+
+        And don't worry, I've got your back too. Always have, always will (OBVIOUSLY).
+
+        I appreciate you a lot more than I probably show.
+
+        Also, neber stawp being the absolute slay queen that you ARE.
+
+        Okay, that's enough wholesomeness for today. We aren't really suited for it. We're more the type to subtly show it than actually say it out loud.
+
+        Your best friend,
+        Sainath.`
     },
 
     secret: {
@@ -170,6 +194,7 @@ closeDrawer.addEventListener("click", () => {
 
 const desk = document.querySelector(".desk");
 const flashlight = document.querySelector("#flashlight");
+const scribbles = document.querySelectorAll(".scribble");
 
 let lightX = 50;
 let lightY = 50;
@@ -194,6 +219,23 @@ function moveLight(x, y) {
     illuminated = target?.closest(".item, #secret") ?? null;
 
     illuminated?.classList.add("illuminated");
+
+    scribbles.forEach(note => {
+        const rect = note.getBoundingClientRect();
+
+        const centerX = rect.left + rect.width /2;
+        const centerY = rect.top + rect.height /2;
+
+        const distance = Math.hypot(
+            px - centerX,
+            py - centerY
+        );
+
+        note.classList.toggle(
+            "visible",
+            distance < bounds.width * 0.12
+        );
+    });
 }
 
 function followPointer(event) {
@@ -283,12 +325,12 @@ function finishStory() {
 
     setTimeout(() => {
         subtitle.classList.add("fade-out");
-    }, 1000);
+    }, 2500);
 
     setTimeout(() => {
         subtitle.textContent =
             "We still have a lot of stupid things left to do together.";
 
         subtitle.classList.remove("fade-out");
-    }, 1800);
+    }, 3300);
 }

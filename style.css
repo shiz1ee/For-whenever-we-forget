@@ -716,12 +716,15 @@ header p {
 }
 
 #flashlight {
-    transition: opacity 2.5s ease;
+    transition: opacity 4s ease-in-out;
 }
 
 .desk.finished #flashlight {
     opacity: 0;
+    transition-delay: 0.4s;
 }
+
+
 
 header p {
     transition: opacity 0.8s ease;
@@ -751,7 +754,7 @@ header p.fade-out{
     opacity: 0;
     z-index: 9;
 
-    transition: opacity 3s ease;
+    transition: opacity 4.5s ease-in-out 0.6s;
 }
 
 .desk.finished::after {
@@ -769,5 +772,64 @@ header p.fade-out{
     .desk::after,
     header p {
         transition: none;
+    }
+}
+
+.scribble {
+    position: absolute;
+    pointer-events: none;
+
+    font-family: var(--handwriting);
+    font-size: 1.7cqw;
+    color: #f8e6ba;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.food-note {
+    top: 68%;
+    left: 7%;
+    rotate: -8deg;
+}
+
+.cat-note {
+    top: 59%;
+    left: 76%;
+    rotate: 7deg;
+}
+
+.tape-note {
+    top: 92%;
+    left: 25%;
+    rotate: -4deg;
+}
+
+.scribble.visible,
+.desk.finished .scribble {
+    opacity: 0.9;
+}
+
+.seal {
+    transition: scale 0.3s, rotate 0.3s;
+}
+
+.envelope:hover .seal {
+    scale: 1.12;
+    rotate: -12deg;
+}
+
+.photo img {
+    transition: filter 0.4s;
+}
+
+.photo:hover img {
+    filter: saturate(1.1) contrast(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cat:hover img:first-child,
+    .cat:hover img:nth-child(2),
+    .cassette:hover .reel {
+        animation: none;
     }
 }
