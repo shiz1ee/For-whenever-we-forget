@@ -356,7 +356,7 @@ function enableAudio() {
 }
 
 document.addEventListener("pointerdown", enableAudio);
-document.addEventListener("ketdown", enableAudio);
+document.addEventListener("keydown", enableAudio);
 
 soundButton.addEventListener("click", () => {
     muted = !muted;

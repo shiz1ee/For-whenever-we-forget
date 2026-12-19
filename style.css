@@ -118,8 +118,8 @@ header p {
     transition: translate 0.2s, box-shadow 0.2s;
 }
 
-.item::hover,
-#secret::hover {
+.item:hover,
+#secret:hover {
     translate: 0 -5px;
     box-shadow: 4px 10px 18px #28150880;
 }
@@ -860,4 +860,50 @@ header p.fade-out{
 
 #sound:hover {
     opacity: 1;
+}
+
+.rotate-message {
+    display: none;
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+    .rotate-message {
+        display: block;
+        text-align: center;
+        color: var(--cream);
+        font-family: var(--handwriting);
+        padding: 25px;
+    }
+
+    .rotate-message h2 {
+        font-size: 32px;
+    }
+
+    .rotate-message p {
+        font-size: 21px;
+        opacity: 0.8;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .desk {
+        width: min(100vw, 160svh);
+    }
+
+    .intro-paper {
+        padding: 16px;
+        font-size: 18px;
+    }
+
+    .intro-paper p {
+        margin-bottom: 8px;
+    }
+
+    .intro-paper h2 {
+        font-size: 28px;
+    }
+
+    #drawer {
+        max-height: 92svh;
+    }
 }
