@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap');
+
+:root {
+    --cream:    #f4ede1;
+    --pink:     #d9a7ae;
+    --burgundy: #722f40;
+    --ink:      #382b28;
+    --olive:    #93947a;
+    --handwriting: 'Caveat', cursive;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: #241c19;
+    color: var(--ink);
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+}
+
+.desk {
+    position: relative;
+    width: min(100%, 160svh);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    container-type: inline-size;
+    background-color: #97613d;
+    background-image: linear-gradient(125deg, #ffdb9726, #24100938), url(assets/wood.jpg);
+    background-size: cover;
+    box-shadow: inset 0 0 90px #27120866, 0 12px 40px #0006;
+}
+
+header {
+    position: absolute;
+    top: 6%;
+    left: 5%;
+    color: var(--cream);
+    text-shadow: 0 2px 5px #28130880;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.2cqw;
+    font-style: italic;
+}
+
+header p {
+    font-family: var(--handwriting);
+    font-size: 2cqw;
+}
+
+.counter {
+    position: absolute;
+    top: 6%;
+    right: 6%;
+    padding: 1.4cqw 2cqw;
+
+    background: #f2dca9;
+    font-family: var(--handwriting);
+    font-size: 2cqw;
+    text-align: center;
+    transform: rotate(5deg);
+    box-shadow: 2px 5px 10px #26130650;
+}
+
+#count {
+    color: var(--burgundy);
+    font-weight: 600;
+}
+
+.item,
+#secret {
+    position: absolute;
+    padding: 2cqw;
+    background: var(--cream);
+    font-family: var(--handwriting);
+    font-size: 2.2cqw;
+    box-shadow: 3px 6px 12px #28150860;
+    transition: translate 0.2s, box-shadow 0.2s;
+}
+
+.item::hover,
+#secret::hover {
+    translate: 0 -5px;
+    box-shadow: 4px 10px 18px #28150880;
+}
+
+.photo {
+    top: 35%;
+    left: 10%;
+    rotate: -12deg;
+}
+
+.magazine {
+    top: 32%;
+    left: 42%;
+    rotate: 7deg;
+}
+
+.cassette {
+    top: 70%;
+    left: 25%;
+    rotate: -6deg;
+}
+
+.cat {
+    top: 38%;
+    left: 75%;
+    rotate: 12deg;
+}
+
+.envelope {
+    top: 68%;
+    left: 65%;
+    rotate: -8deg;
+}
+
+#secret {
+    top: 55%;
+    left: 40%;
+    background: var(--pink);
+    rotate: -4deg;
+}
