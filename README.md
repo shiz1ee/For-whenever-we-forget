@@ -8,6 +8,8 @@ shared music taste and a concerning number of coincidences.
 I wanted to make a little place to keep some of those
 memories, just in case we ever forget.
 
+[livedemo](https://for-whenever-we-forget.vercel.app)
+
 ## Preview
 
 ![Opening letter](assets/opening.png)
